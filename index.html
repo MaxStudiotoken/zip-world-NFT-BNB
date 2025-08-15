@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zip World NFT — Max Studio</title>
+  <link rel="icon" href="logo.png"/>
+  <style>
+    :root{
+      --bg1:#0a0014; --bg2:#120024;
+      --accent:#ff00ff; --accent2:#00e5ff; --accent3:#8d00ff;
+      --text:#e8f6ff; --muted:#b7c7d3;
+      --card:rgba(20,0,36,.65); --border:rgba(0,229,255,.35);
+      --shadow:0 10px 40px rgba(0,0,0,.5);
+      --glow:0 0 12px rgba(255,0,255,.6),0 0 24px rgba(0,229,255,.4);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,"Noto Sans",sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, #1b0036 0%, transparent 60%),
+                  radial-gradient(1000px 700px at 90% 90%, #001f36 0%, transparent 60%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh; overflow-x:hidden; line-height:1.65;
+    }
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.15;
+      background-image: linear-gradient(transparent 31px, rgba(255,255,255,.08) 32px),
+                        linear-gradient(90deg, transparent 31px, rgba(255,255,255,.06) 32px);
+      background-size:32px 32px;
+    }
+    header{
+      position:relative; padding:2.6rem 1rem 2rem; text-align:center;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,0,255,.06), rgba(0,229,255,.04));
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex; align-items:center; justify-content:center; gap:.8rem; margin-bottom:.6rem;
+      filter:drop-shadow(0 0 10px rgba(255,0,255,.45));
+    }
+    .brand img{width:72px;height:72px; object-fit:contain}
+    .brand h1{
+      font-size:clamp(1.8rem,4vw,2.6rem);
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      letter-spacing:.6px; text-shadow:0 0 12px rgba(141,0,255,.35);
+    }
+    .subtitle{color:var(--muted); max-width:900px; margin:0 auto 1rem; font-size:1.08rem}
+    .lang{
+      position:absolute; top:14px; right:14px;
+      background:#070012; border:1px solid var(--border); border-radius:10px; padding:.45rem .6rem;
+      box-shadow:var(--glow);
+    }
+    .lang select{
+      background:transparent; color:var(--text); border:none; outline:none; font-weight:600; cursor:pointer;
+    }
+    .cta{ display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1rem;}
+    .btn{
+      display:inline-block; padding:.85rem 1.2rem; border-radius:999px; font-weight:700; letter-spacing:.2px;
+      text-decoration:none; color:#031018; background:linear-gradient(90deg,var(--accent),var(--accent2));
+      box-shadow:var(--glow); transition:transform .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform:translateY(-3px); filter:brightness(1.1)}
+    .btn.ghost{ color:var(--text); background:transparent; border:1px solid var(--border); box-shadow:none;}
+    .container{max-width:1200px; margin:2rem auto; padding:0 1rem}
+    .grid{ display:grid; gap:1.4rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:18px; padding:1.4rem 1.2rem;
+      box-shadow:var(--shadow); backdrop-filter: blur(8px); position:relative; overflow:hidden;
+    }
+    .card::after{
+      content:""; position:absolute; inset:auto -30% -40% -30%; height:120px;
+      background:radial-gradient(60% 120% at 50% 100%, rgba(255,0,255,.18), transparent 70%);
+      pointer-events:none;
+    }
+    h2{ font-size:1.4rem; margin-bottom:.8rem; color:var(--accent2); position:relative; display:inline-block;}
+    h2::after{ content:""; position:absolute; left:0; right:-8px; bottom:-6px; height:2px;
+      background:linear-gradient(90deg,var(--accent),transparent); border-radius:2px;}
+    p{margin:.6rem 0}
+    .highlight{ color:var(--accent2); font-weight:700;}
+    .gallery{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin-top:.6rem;}
+    .tile{
+      background:#0b0216; border:1px solid var(--border); border-radius:12px; aspect-ratio:1/1;
+      display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:700;
+      box-shadow:inset 0 0 40px rgba(141,0,255,.12);
+    }
+    .list{padding-left:1.1rem}
+    .list li{margin:.4rem 0}
+    footer{
+      border-top:1px solid var(--border); margin-top:2rem; padding:1.6rem 1rem; text-align:center; color:var(--muted);
+      background:linear-gradient(180deg, rgba(0,229,255,.05), transparent);
+    }
+    .badge{
+      display:inline-block; padding:.25rem .6rem; border:1px solid var(--border); border-radius:999px; font-size:.8rem; color:var(--muted);
+      margin:.2rem .2rem 0 0;
+    }
+    @media (max-width:720px){ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="lang">
+      <select id="langSwitcher" aria-label="Language">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="ru">RU</option>
+      </select>
+    </div>
+
+    <div class="brand">
+      <img src="logo.png" alt="Max Studio logo"/>
+      <h1>Zip World NFT — Max Studio</h1>
+    </div>
+    <p class="subtitle" data-i18n="heroSubtitle">
+      Arte digital con alma ciberpunk y una historia real de superación. Explora Zip World NFT y su universo en expansión.
+    </p>
+    <div class="cta">
+      <a class="btn" href="https://www.binance.com/es/nft/collection/zip-world-nft-596413511873536000?isBack=1" target="_blank" rel="noopener" data-i18n="btnBinance">Ver colección en Binance</a>
+      <a class="btn ghost" href="https://opensea.io/es/maximovargas19855_Max-Studio" target="_blank" rel="noopener" data-i18n="btnOpenSea">Max Studio en OpenSea</a>
+      <a class="btn ghost" href="https://maxstudiotoken.github.io/bank20.github.io/" target="_blank" rel="noopener" data-i18n="btnBank">Bank2.0</a>
+      <a class="btn ghost" href="https://x.com/hellofiti" target="_blank" rel="noopener" data-i18n="btnX">Novedades en X</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <article class="card">
+        <h2 data-i18n="storyTitle">La historia detrás de Max Studio NFT</h2>
+        <p data-i18n="storyP1">
+          En 2022, su creador <span class="highlight">Máximo Vargas</span> lo tenía todo: trabajo estable, casa, coches y una vida cómoda. Tras una operación sencilla que salió mal, perdió gran parte de la visión. Se encerró en su habitación, alejado del mundo exterior.
+        </p>
+        <p data-i18n="storyP2">
+          Entre el dolor y el duelo por su mejor amigo fallecido, encendió su viejo portátil. Con lágrimas en los ojos dibujó un rostro triste. Entonces vio un programa sobre los NFT y nació una idea: transformar su historia en arte digital.
+        </p>
+        <p data-i18n="storyP3">
+          Así surgió <span class="highlight">Zip World NFT</span> en la cadena BNB, publicado en Binance NFT. El proyecto conectó con miles de personas por su autenticidad y estética ciberpunk.
+        </p>
+        <p data-i18n="storyP4">
+          Tras ese impulso, Max continuó creando colecciones y piezas coleccionables en OpenSea, compartiendo cada avance en X. Hoy, Max Studio NFT es un universo en expansión.
+        </p>
+        <div>
+          <span class="badge">BNB Chain</span>
+          <span class="badge">Ciberpunk</span>
+          <span class="badge">Arte generado a mano</span>
+          <span class="badge" data-i18n="badgeHope">Historias de superación</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="aboutTitle">Sobre Zip World NFT</h2>
+        <p data-i18n="aboutP1">
+          Zip World NFT combina estética neón, texturas retrofuturistas y emociones crudas. Cada pieza captura un fragmento del viaje: oscuridad, pérdida, reinicio y esperanza.
+        </p>
+        <p data-i18n="aboutP2">
+          La colección se aloja oficialmente en Binance NFT. Puedes seguir las nuevas piezas, ediciones limitadas y colaboraciones desde los enlaces oficiales.
+        </p>
+        <div class="gallery" aria-label="Muestra de la colección">
+          <div class="tile">ZIP-001</div>
+          <div class="tile">ZIP-014</div>
+          <div class="tile">ZIP-027</div>
+          <div class="tile">ZIP-039</div>
+          <div class="tile">ZIP-052</div>
+          <div class="tile">ZIP-088</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="linksTitle">Enlaces oficiales</h2>
+        <ul class="list">
+          <li><a href="https://www.binance.com/es/nft/collection/zip-world-nft-596413511873536000?isBack=1" target="_blank" rel="noopener" data-i18n="linkBinance">Zip World NFT en Binance</a></li>
+          <li><a href="https://opensea.io/es/maximovargas19855_Max-Studio" target="_blank" rel="noopener" data-i18n="linkOpenSea">Max Studio NFT en OpenSea</a></li>
+          <li><a href="https://maxstudiotoken.github.io/bank20.github.io/" target="_blank" rel="noopener" data-i18n="linkBank">Página oficial Bank2.0</a></li>
+          <li><a href="https://x.com/hellofiti" target="_blank" rel="noopener" data-i18n="linkX">Novedades en X (Twitter)</a></li>
+        </ul>
+        <p style="margin-top:.6rem" data-i18n="afterSuccess">
+          Después del éxito de Zip World NFT, Max continuó creando nuevas colecciones y coleccionables en OpenSea, ampliando el universo de Max Studio NFT.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="foot1">© 2025 Max Studio NFT — Zip World NFT. Todos los derechos reservados.</p>
+    <p data-i18n="foot2">Arte, memoria y futuro en clave ciberpunk.</p>
+  </footer>
+
+  <script>
+    // ===== Diccionario (ES/EN/FR/RU) =====
+    const T = {
+      es:{
+        heroSubtitle:"Arte digital con alma ciberpunk y una historia real de superación. Explora Zip World NFT y su universo en expansión.",
+        btnBinance:"Ver colección en Binance", btnOpenSea:"Max Studio en OpenSea", btnBank:"Bank2.0", btnX:"Novedades en X",
+        storyTitle:"La historia detrás de Max Studio NFT",
+        storyP1:"En 2022, su creador <span class='highlight'>Máximo Vargas</span> lo tenía todo: trabajo estable, casa, coches y una vida cómoda. Tras una operación sencilla que salió mal, perdió gran parte de la visión. Se encerró en su habitación, alejado del mundo exterior.",
+        storyP2:"Entre el dolor y el duelo por su mejor amigo fallecido, encendió su viejo portátil. Con lágrimas en los ojos dibujó un rostro triste. Entonces vio un programa sobre los NFT y nació una idea: transformar su historia en arte digital.",
+        storyP3:"Así surgió <span class='highlight'>Zip World NFT</span> en la cadena BNB, publicado en Binance NFT. El proyecto conectó con miles de personas por su autenticidad y estética ciberpunk.",
+        storyP4:"Tras ese impulso, Max continuó creando colecciones y piezas coleccionables en OpenSea, compartiendo cada avance en X. Hoy, Max Studio NFT es un universo en expansión.",
+        badgeHope:"Historias de superación",
+        aboutTitle:"Sobre Zip World NFT",
+        aboutP1:"Zip World NFT combina estética neón, texturas retrofuturistas y emociones crudas. Cada pieza captura un fragmento del viaje: oscuridad, pérdida, reinicio y esperanza.",
+        aboutP2:"La colección se aloja oficialmente en Binance NFT. Puedes seguir las nuevas piezas, ediciones limitadas y colaboraciones desde los enlaces oficiales.",
+        linksTitle:"Enlaces oficiales",
+        linkBinance:"Zip World NFT en Binance", linkOpenSea:"Max Studio NFT en OpenSea", linkBank:"Página oficial Bank2.0", linkX:"Novedades en X (Twitter)",
+        afterSuccess:"Después del éxito de Zip World NFT, Max continuó creando nuevas colecciones y coleccionables en OpenSea, ampliando el universo de Max Studio NFT.",
+        foot1:"© 2025 Max Studio NFT — Zip World NFT. Todos los derechos reservados.",
+        foot2:"Arte, memoria y futuro en clave ciberpunk."
+      },
+      en:{
+        heroSubtitle:"Cyberpunk-inspired digital art and a real story of resilience. Explore Zip World NFT and its expanding universe.",
+        btnBinance:"View collection on Binance", btnOpenSea:"Max Studio on OpenSea", btnBank:"Bank2.0", btnX:"Updates on X",
+        storyTitle:"The story behind Max Studio NFT",
+        storyP1:"In 2022, creator <span class='highlight'>Máximo Vargas</span> had it all: a steady job, a home, cars, and a comfortable life. After a simple surgery went wrong, he lost much of his vision and isolated himself from the outside world.",
+        storyP2:"Amid pain and mourning his best friend, he turned on his old laptop. With tears in his eyes he drew a sad face. Then a TV program about NFTs sparked an idea: turn his story into digital art.",
+        storyP3:"That’s how <span class='highlight'>Zip World NFT</span> was born on BNB Chain and published on Binance NFT. The project resonated for its authenticity and cyberpunk aesthetic.",
+        storyP4:"Riding that momentum, Max kept creating collections and collectibles on OpenSea, sharing updates on X. Today, Max Studio NFT is an expanding universe.",
+        badgeHope:"Stories of resilience",
+        aboutTitle:"About Zip World NFT",
+        aboutP1:"Zip World NFT blends neon aesthetics, retro-futuristic textures, and raw emotion. Each piece captures a part of the journey: darkness, loss, reboot, and hope.",
+        aboutP2:"The collection is officially hosted on Binance NFT. Follow new drops, limited editions, and collabs via the official links.",
+        linksTitle:"Official links",
+        linkBinance:"Zip World NFT on Binance", linkOpenSea:"Max Studio NFT on OpenSea", linkBank:"Official Bank2.0 website", linkX:"News on X (Twitter)",
+        afterSuccess:"After Zip World NFT’s success, Max began releasing new collections and collectibles on OpenSea, expanding the Max Studio NFT universe.",
+        foot1:"© 2025 Max Studio NFT — Zip World NFT. All rights reserved.",
+        foot2:"Art, memory, and future in cyberpunk key."
+      },
+      fr:{
+        heroSubtitle:"Art numérique d’inspiration cyberpunk et histoire vraie de résilience. Explorez Zip World NFT et son univers en expansion.",
+        btnBinance:"Voir la collection sur Binance", btnOpenSea:"Max Studio sur OpenSea", btnBank:"Bank2.0", btnX:"Actus sur X",
+        storyTitle:"L’histoire derrière Max Studio NFT",
+        storyP1:"En 2022, le créateur <span class='highlight'>Máximo Vargas</span> avait tout : emploi stable, maison, voitures, vie confortable. Après une opération simple qui a mal tourné, il a perdu une grande partie de sa vision et s’est isolé du monde extérieur.",
+        storyP2:"Dans la douleur et le deuil de son meilleur ami, il allume son vieux portable. Les larmes aux yeux, il dessine un visage triste. Puis une émission sur les NFT déclenche une idée : transformer son histoire en art numérique.",
+        storyP3:"Ainsi est né <span class='highlight'>Zip World NFT</span> sur BNB Chain, publié sur Binance NFT. Le projet a touché par son authenticité et son esthétique cyberpunk.",
+        storyP4:"Porté par cet élan, Max a continué à créer des collections et des objets de collection sur OpenSea, partageant ses nouveautés sur X. Aujourd’hui, Max Studio NFT est un univers en pleine expansion.",
+        badgeHope:"Histoires de résilience",
+        aboutTitle:"À propos de Zip World NFT",
+        aboutP1:"Zip World NFT mêle esthétique néon, textures rétrofuturistes et émotion brute. Chaque pièce capture une étape du voyage : obscurité, perte, redémarrage, espoir.",
+        aboutP2:"La collection est hébergée officiellement sur Binance NFT. Suivez les nouveautés, éditions limitées et collaborations via les liens officiels.",
+        linksTitle:"Liens officiels",
+        linkBinance:"Zip World NFT sur Binance", linkOpenSea:"Max Studio NFT sur OpenSea", linkBank:"Site officiel Bank2.0", linkX:"Actus sur X (Twitter)",
+        afterSuccess:"Après le succès de Zip World NFT, Max a lancé de nouvelles collections et objets de collection sur OpenSea, étendant l’univers Max Studio NFT.",
+        foot1:"© 2025 Max Studio NFT — Zip World NFT. Tous droits réservés.",
+        foot2:"Art, mémoire et futur en mode cyberpunk."
+      },
+      ru:{
+        heroSubtitle:"Цифровое искусство в стиле киберпанк и реальная история преодоления. Исследуйте Zip World NFT и его растущую вселенную.",
+        btnBinance:"Коллекция на Binance", btnOpenSea:"Max Studio на OpenSea", btnBank:"Bank2.0", btnX:"Новости в X",
+        storyTitle:"История Max Studio NFT",
+        storyP1:"В 2022 году у создателя <span class='highlight'>Мáксимо Варгаса</span> было всё: стабильная работа, дом, машины, комфортная жизнь. После простой операции, прошедшей неудачно, он потерял значительную часть зрения и замкнулся от внешнего мира.",
+        storyP2:"В боли и скорби по ушедшему лучшему другу он включил старый ноутбук. Со слезами на глазах нарисовал грустное лицо. Телепрограмма о NFT зажгла идею: превратить свою историю в цифровое искусство.",
+        storyP3:"Так родился <span class='highlight'>Zip World NFT</span> в сети BNB, опубликованный на Binance NFT. Проект зацепил своей искренностью и киберпанк-эстетикой.",
+        storyP4:"После успеха Макс продолжил выпускать коллекции и коллекционные работы на OpenSea, делясь обновлениями в X. Сегодня Max Studio NFT — расширяющаяся вселенная.",
+        badgeHope:"Истории преодоления",
+        aboutTitle:"О Zip World NFT",
+        aboutP1:"Zip World NFT сочетает неон, ретрофутуристичные текстуры и сильные эмоции. Каждая работа отражает путь: тьма, утрата, перезапуск и надежда.",
+        aboutP2:"Официальный релиз — на Binance NFT. Следите за новыми дропами, лимитированными версиями и коллаборациями по официальным ссылкам.",
+        linksTitle:"Официальные ссылки",
+        linkBinance:"Zip World NFT на Binance", linkOpenSea:"Max Studio NFT на OpenSea", linkBank:"Официальный сайт Bank2.0", linkX:"Новости в X (Twitter)",
+        afterSuccess:"После успеха Zip World NFT Макс начал создавать новые коллекции и коллекционные работы на OpenSea, расширяя вселенную Max Studio NFT.",
+        foot1:"© 2025 Max Studio NFT — Zip World NFT. Все права защищены.",
+        foot2:"Искусство, память и будущее в эстетике киберпанка."
+      }
+    };
+
+    function applyLang(lang){
+      const dict = T[lang] || T.es;
+      document.documentElement.setAttribute('lang', lang);
+      document.getElementById('langSwitcher').value = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k = el.getAttribute('data-i18n');
+        if(dict[k] !== undefined){ el.innerHTML = dict[k]; }
+      });
+      localStorage.setItem('zip_lang', lang);
+    }
+
+    (function init(){
+      const saved = localStorage.getItem('zip_lang');
+      const nav = (navigator.language||'es').slice(0,2);
+      const initial = saved || (['es','en','fr','ru'].includes(nav) ? nav : 'es');
+      document.getElementById('langSwitcher').addEventListener('change', e=>applyLang(e.target.value));
+      applyLang(initial);
+    })();
+  </script>
+</body>
+</html>
